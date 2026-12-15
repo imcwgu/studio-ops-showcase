@@ -1,10 +1,48 @@
-# Production Workflow Automation — Showcase
+# Studio Production Operations — Automation Case Study
 
-A curated subset of operations and automation work from a six-year role as Studio Manager and Photographer at a Berlin-based e-commerce fashion operation (2021–2026).
+**Changwook Gu** · Creative Operations, Digital Asset Manager
+E-commerce fashion studio, Berlin · 01/2021 – 05/2026
+Studio photography production and the asset workflow behind it.
 
-This repository was prepared as a public portfolio showcase for roles around **Creative Operations, Technical Operations, Design Operations, Digital Asset Workflows, and Workflow Automation**. It documents the systems built to replace manual studio and post-production workflows: what was built, what changed measurably, and why each design choice was made.
+This repository documents how a catalog photography studio automated its production chain (shoot list → capture → file naming → post-production → ERP upload), what changed measurably, and what was traded off. The automation was built to make the studio faster and more reliable; the photography and studio work stayed at the centre of the role.
 
-The body of work is in a different domain (catalog photography production rather than product or UI design), but the operational concerns are the same: intake and prioritization, throughput against quality, capacity visibility, automation of recurring work, and tooling that survives staff change.
+---
+
+## Measured result
+
+Source: internal automation analysis reports (dated 23 March 2026), based on the studio's production tracking. The comparison is year over year for the same calendar window: **1 January – 23 March 2025 vs. 1 January – 23 March 2026**. The automation stack covered by this comparison went live between late February and mid-March 2026, so part of the 2026 window predates it.
+
+| Metric                                  | 2025     | 2026     | Change     |
+|-----------------------------------------|----------|----------|------------|
+| Average correction/processing time      | 164.1 h  | 43.3 h   | −73%       |
+| Share of items completed within 24 hours| 49.9%    | 82.3%    | +32.4 pp   |
+
+No other figures in this repository are presented as measured results.
+
+---
+
+## How it was built
+
+I defined the problems and requirements, designed the workflows, and tested and deployed each change in the studio.
+
+- **Early tenure (Shopware period):** file renaming, moving and sorting were automated with macOS Automator. No AI tools were involved.
+- **After the move to a new e-commerce platform and ERP:** the company's platform decision was made by the e-commerce manager and leadership; I led the studio-side transition of photography operations and asset data (file naming, uploading, storage). The automation in this repository was developed in that period.
+- **AI-assisted development:** I did not write this code by hand. I directed ChatGPT, Claude and Gemini in parallel, cross-checked their output against each other, reviewed the results and asked for revisions before anything reached production. Some pieces were also set up following external documentation and tutorials.
+- **Testing:** after an incident caused by deploying untested changes directly to production, changes went through a separate Apps Script test environment first, and the code moved under version control on GitHub.
+
+---
+
+## About the code in `src/`
+
+The files in `src/` are **shortened, anonymized excerpts**. They show the approach; they are not a runnable project and not the production code. Endpoints, tokens, folder paths, product data and tuning constants are placeholders, and the files are not tested as published.
+
+---
+
+## Asset-data scope
+
+Covered here: SKU-based file naming tied to ERP records, sidecar metadata that drives processing, retake/version handling, upload to the ERP and cloud storage, and per-SKU status tracking in a working sheet.
+
+Not covered here: <!-- TODO (Gu): list only what you did not do — e.g. metadata taxonomy / controlled vocabulary design, rights and licence management, role-based permissions, administration of an enterprise DAM platform. Anything you did do belongs in "Covered", with a short description. -->
 
 ---
 
@@ -17,127 +55,41 @@ studio-ops-showcase/
 │   ├── workflow-overview.md     ← the daily process, before and after
 │   ├── architecture.md          ← system topology and design choices
 │   └── case-studies.md          ← three concrete problems and their fixes
-├── src/
+├── src/                         ← anonymized excerpts, not runnable
 │   ├── asset-workflow/          ← Google Apps Script: ERP ↔ Sheets ↔ cloud storage
-│   ├── image-processing/        ← Python: automated cropping for catalog images
+│   ├── image-processing/        ← Python: footwear crop step
 │   └── photoshop-automation/    ← JSX: batch export with category-based logic
 └── examples/
-    ├── sample-product-data.csv
-    └── sample-workflow-status.csv
+    ├── sample-product-data.csv      ← synthetic rows
+    └── sample-workflow-status.csv   ← synthetic rows
 ```
 
-The `docs/` folder is the substantive part. `src/` contains sanitized illustrative excerpts.
-
----
-
-## How this maps to operations roles
-
-Many operations roles share the same core requirements: mapping pain points, managing intake and prioritization, improving throughput without losing quality, creating visibility for workload and status, and building tools that teams can actually use. The tables below show where each of those areas maps to evidence in this repo. Where the match is partial or absent, that is stated honestly rather than stretched.
-
-### Relevant operating areas
-
-| Area                         | Evidence                                                              |
-|------------------------------|-----------------------------------------------------------------------|
-| Speed (request → delivery)   | Average processing time per batch reduced ~73% (~164h → ~43h); same-day completion rate improved from ~50% to ~82%. See `docs/case-studies.md`. |
-| Automation impact            | Three production automations documented — ERP integration, batch export, footwear cropping. See `src/`. |
-| Team workload balance        | Throughput maintained or improved through a period of headcount reduction. Mechanism: automation absorbed coordinator tasks (intake, renaming, reconciliation). See `docs/workflow-overview.md` § "What the operator does now". |
-| Tooling ecosystem ownership  | Single-operator ownership of an integrated stack (ERP, cloud file store, Sheets, Photoshop, Python service). See `docs/architecture.md`. |
-| Quality feedback             | **Partial.** Internal qualitative feedback only — no formal NPS instrument was in place. A formal measurement system would be one of the first things to build at a larger scale. |
-| Outsourcing / vendor impact  | **Not directly applicable.** Outsourcing was not part of the studio's operating model. This is a genuine gap and is acknowledged below. |
-
-### Workflow improvement areas
-
-| Workflow area                                | Where this repo demonstrates analogous work |
-|----------------------------------------------|---------------------------------------------|
-| Audit current workflows, map pain points     | `docs/workflow-overview.md` is exactly this for the studio context. |
-| Design a new intake and prioritization model | The morning-pull script + flagging logic (`src/asset-workflow/apps-script-sample.js`) is a working version of this for catalog production. |
-| Launch a transparency dashboard              | The working sheet acts as a live dashboard for the studio. `examples/sample-workflow-status.csv` shows its structure. |
-| Establish quick-win automations              | All three `src/` scripts are quick-win automations, each addressing a specific recurring pain. `docs/case-studies.md` walks through three of them. |
-| Outsourcing pilot scheme                     | Not represented in this repo. See "Scope and transferability" below. |
-| Capacity and demand dashboard                | Same working sheet, viewed by category and stage. The aggregate view answers "how many SKUs at each stage today?" |
-
----
-
-## Headline results
-
-Numbers were derived from the studio's internal production-tracking sheets, comparing matched product categories before and after workflow restructuring. The baseline is the same studio's own 2022–2023 peak performance.
-
-| Metric                             | Before          | After          | Change   |
-|------------------------------------|-----------------|----------------|----------|
-| Average processing time per batch  | ~164 hours      | ~43 hours      | −73%     |
-| Daily output (SKUs / day)          | ~9.7            | ~15.6          | +60%     |
-| Same-day completion rate           | ~50%            | ~82%           | +32 pp   |
-
-These numbers were maintained through a period when team headcount was reduced — the most relevant point for the "team workload balance" area.
-
----
-
-## What this work actually was
-
-Most studio operations roles end at "I run the floor." Most automation engineering roles start at "show me your data model." The gap in between — people who understand how a creative artefact gets produced *and* can write the code that automates that production — is small. This repository documents what happened when one person held both ends.
-
-Every script in this repo was written to solve a problem I had personally felt as the operator the day before. The architecture document explains the shape of the system; the case studies explain three of the more interesting problems and what was traded off in each.
-
-The relevance to operations roles outside catalog photography is not that the domains are identical — they are not. The relevance is that the operational shape is often similar: a creative or content team produces artefacts on deadline, an intake queue feeds them, capacity is finite, quality varies, and tooling either helps or hinders. The underlying patterns transfer.
+If you have ten minutes: this README, then `docs/case-studies.md`.
+If you have thirty: add `docs/workflow-overview.md` and `docs/architecture.md`.
 
 ---
 
 ## Stack
 
-- **Scripting**: Google Apps Script (V8), AppleScript, Photoshop JSX (ExtendScript), Swift (Vision framework)
-- **Integrations**: REST APIs and webhooks against an ERP, a cloud file store, and Google Sheets
-- **Image work**: Python (OpenCV, Pillow) for offline catalog processing; Photoshop actions and JSX for in-software automation
-- **Documentation**: Markdown, Mermaid diagrams, internal bilingual handover notes (not in this repo)
+- **Workflow and integration:** Google Apps Script, Google Sheets, REST APIs and webhooks against the ERP and a cloud file store
+- **Studio-side automation:** macOS Automator, AppleScript, Photoshop JSX (ExtendScript)
+- **Image processing:** Python with OpenCV and Pillow
+- **Barcode scanning:** a small iOS app using Apple's Vision framework (AI-assisted; Swift is not a skill I claim independently)
 
-The stack reflects an explicit constraint: no developer team, no infrastructure budget, single-operator maintenance after handover. The trade-offs of that choice are examined in `docs/architecture.md`.
-
----
-
-## Scope and transferability
-
-This work was done at one operational scale and shape. Many larger or more specialized operations roles have a different scale and shape. Three areas where the transfer is not direct:
-
-- **Outsourcing and vendor management.** The studio operated fully in-house. Vendor coordination, quality review, and outsourcing pilots are not in my recent work, and would be the area I would expect to address first if the role required it.
-- **Multi-team scope.** The studio was a single team. Coordinating across multiple design, content, or production sub-teams is a real step up in scope, and a first-quarter learning curve is honest to expect.
-- **Design-specific tooling.** I have not used Figma, YouTrack, or Coverbaker as daily production tools, but the underlying tool categories are familiar: collaborative design/prototyping, ticketing and prioritization, and asset/workflow management. My background with Adobe XD, Adobe Creative Suite, spreadsheet-based dashboards, and custom asset-tracking systems should transfer quickly to a team's standard toolset.
-
-These are named explicitly because they shape what the first three to six months would realistically look like.
+The constraint behind these choices: no developer team, no infrastructure budget, and maintenance by one non-developer operator. `docs/architecture.md` covers the trade-offs.
 
 ---
 
-## How to read this repo
+## What was removed before publishing
 
-If you have ten minutes:
-1. This README
-2. `docs/case-studies.md` — three concrete problems
-
-If you have thirty minutes:
-3. `docs/workflow-overview.md` — the full process, before and after
-4. `docs/architecture.md` — the system view and design rationale
-5. One file under `src/` that matches your interest
-
-The code samples are short on purpose — they show approach, not a runnable production system.
-
----
-
-## A note on what was removed
-
-Sanitization applied before publishing:
-
-- Employer name and brand identifiers (referred to as "the studio" or "the operation")
-- Real API endpoints, tokens, account IDs, and webhook URLs (replaced with `https://erp.example.com/...` and `YOUR_API_TOKEN_HERE` placeholders)
+- Employer name and brand identifiers (referred to as "the studio")
+- Real API endpoints, tokens, account IDs and webhook URLs (replaced with `https://erp.example.com/...` and `YOUR_API_TOKEN_HERE`)
 - Production folder paths (replaced with `/path/to/working/folder/`)
-- Customer, supplier, and colleague names
-- Real product data in CSV samples (replaced with plausible synthetic rows)
-
-Logic and structure are accurate; specifics are not.
+- Customer, supplier and colleague names
+- Real product data (the CSV samples are synthetic)
 
 ---
 
-## Portfolio context
+## Background
 
-Prepared as a public portfolio sample for roles involving creative operations, workflow automation, content production systems, digital asset workflows, and technical operations.
-
-Berlin-based, EU permanent resident, sixteen years' residency in Germany. English and German B2; native Korean. Comfortable with hybrid work in Berlin and international team environments.
-
-Repository maintained as a portfolio. Issues and questions welcome.
+Berlin-based, EU permanent resident, sixteen years in Germany. English and German B2; native Korean.

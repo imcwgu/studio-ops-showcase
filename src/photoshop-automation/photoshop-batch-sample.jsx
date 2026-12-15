@@ -1,9 +1,10 @@
 /**
  * photoshop-batch-sample.jsx
  * -----------------------------------------------------------------------------
- * Illustrative excerpt from a Photoshop ExtendScript (JSX) batch processor.
- * Sanitized public version: production folder paths, action names, and
- * category-specific colour profiles have been generalized.
+ * Shortened, anonymized excerpt from a Photoshop ExtendScript (JSX) batch
+ * processor. NOT the production script: folder paths, action names, and
+ * category-specific colour profiles are placeholders. Developed AI-assisted
+ * (see README).
  *
  * The script applies category-specific corrections to a folder of TIFFs, then
  * exports two web sizes plus an archive master. Category is read from a

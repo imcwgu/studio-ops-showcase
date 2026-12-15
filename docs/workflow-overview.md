@@ -6,9 +6,9 @@ This document describes the daily production workflow for a Berlin-based e-comme
 
 ## The work the studio does
 
-The studio produces product images for an e-commerce catalog covering roughly 150 brands across apparel, footwear, and accessories. A typical day handles 60–120 SKUs across three to four shooting setups: editorial-style flatlay, on-figure (mannequin or model), packshot on white, and detail/macro.
+The studio produces product images for a multi-brand e-commerce catalog covering apparel, footwear, and accessories, across several shooting setups: editorial-style flatlay, on-figure (mannequin or model), packshot on white, and detail/macro.
 
-For every SKU, the catalog requires a consistent set of deliverables: a primary front shot, several alternate angles, a detail crop, a colour-corrected master, a web-export at multiple resolutions, and a metadata record matching the ERP. The deliverable count per SKU ranges from four to twelve images depending on category.
+For every SKU, the catalog requires a consistent set of deliverables: a primary front shot, several alternate angles, a detail crop, a colour-corrected master, a web-export at multiple resolutions, and a metadata record matching the ERP. The number of deliverables per SKU depends on category.
 
 ---
 
@@ -31,11 +31,11 @@ The entire chain was visible to no single person. Each handover was a potential 
 
 The same daily flow now looks like this:
 
-1. **Morning** — A scheduled Apps Script pulls the next day's shoot list from the ERP into a working sheet. Missing metadata is flagged in red and a notification is sent to the responsible coordinator. The sheet is the single source of truth for the day.
-2. **Capture** — A Swift-based iOS utility scans the SKU barcode at the shooting station. The scan looks up the product in the working sheet, returns the canonical name, and writes that name into the camera's tethered software via AppleScript. The photographer presses the shutter; files arrive correctly named.
+1. **Morning** — A scheduled Apps Script pulls the next day's shoot list from the ERP into a working sheet. Missing metadata is flagged in red in the sheet for the responsible coordinator. The sheet is the single source of truth for the day.
+2. **Capture** — A small iOS utility (built AI-assisted) scans the SKU barcode at the shooting station. The scan looks up the product in the working sheet, returns the canonical name, and writes that name into the camera's tethered software via AppleScript. The photographer presses the shutter; files arrive correctly named.
 3. **Ingestion** — A folder watcher running on the studio Mac detects new files, computes a perceptual hash, and writes a status row into the working sheet. Duplicates and near-duplicates are flagged with a quality score so re-shoots do not silently overwrite better takes.
-4. **Post-production** — A Photoshop batch action driven by JSX applies category-specific corrections, exports to the required resolutions, and writes the output filenames back into the working sheet. Footwear additionally goes through a Python crop step that uses a trained model to standardize composition.
-5. **Export** — When a row in the sheet has all required deliverables, a webhook fires a transfer to the ERP. The transfer encodes images as binary attachments (the ERP API expected a non-standard encoding; see `docs/case-studies.md` §2).
+4. **Post-production** — A Photoshop batch action driven by JSX applies category-specific corrections, exports to the required resolutions, and writes the output filenames back into the working sheet. Footwear additionally goes through a Python crop step that standardizes composition.
+5. **Export** — When a row in the sheet has all required deliverables, a webhook fires a transfer to the ERP. The transfer uses the non-standard encoding the ERP's upload endpoint expected (see `docs/case-studies.md` §2).
 6. **Reconciliation** — The Apps Script confirms the ERP write succeeded by reading the record back, then marks the row as "live."
 
 A single dashboard sheet shows, in real time, how many SKUs are at each stage. The studio coordinator no longer chases status — the sheet tells them.
@@ -44,9 +44,9 @@ A single dashboard sheet shows, in real time, how many SKUs are at each stage. T
 
 ## What the operator does now
 
-The role of the studio coordinator changed substantially. Before automation, roughly 60% of the coordinator's day was spent on chasing, renaming, and reconciliation. After automation, that portion dropped to roughly 10%. The remaining time moved toward exception handling (items the system flagged for human review), brand-specific styling decisions, and capacity planning.
+Chasing, renaming, and reconciliation — previously manual coordination work — moved into the system. Coordinator time shifted toward exception handling (items the system flagged for human review), brand-specific styling decisions, and capacity planning.
 
-This is the single most important effect of the system, and the hardest one to capture in a metric. The numbers in the README show throughput. They do not show that the work changed shape.
+This shift was not measured separately. The two figures in the README cover processing time and 24-hour completion only.
 
 ---
 
@@ -56,6 +56,6 @@ A production studio cannot stop because a script broke. Three principles shaped 
 
 - **Column-position independence.** The ERP team occasionally added or reordered columns in their export. The script reads by column header, not by position, so re-orderings do not break ingestion.
 - **Idempotent webhooks.** Network failures during ERP upload retry on a backoff schedule. Each upload includes a deduplication key the receiving end uses to ignore replays.
-- **Fail-loud, not fail-silent.** When something cannot be resolved automatically, the row is flagged in red and a Slack notification is posted. The system never silently drops work.
+- **Fail-loud, not fail-silent.** When something cannot be resolved automatically, the row is flagged in red in the working sheet the team checks every day. The system never silently drops work.
 
 These choices matter more than any individual feature. A studio runs on the assumption that yesterday's shoot will be available tomorrow. The architecture document goes into more detail on how each principle was implemented.
