@@ -42,7 +42,7 @@ The files in `src/` are **shortened, anonymized excerpts**. They show the approa
 
 Covered here: SKU-based file naming tied to ERP records, sidecar metadata that drives processing, retake/version handling, upload to the ERP and cloud storage, and per-SKU status tracking in a working sheet.
 
-Not covered here: <!-- TODO (Gu): list only what you did not do — e.g. metadata taxonomy / controlled vocabulary design, rights and licence management, role-based permissions, administration of an enterprise DAM platform. Anything you did do belongs in "Covered", with a short description. -->
+Not covered here: metadata taxonomy design, rights and licence management, access permission management, and operation of an enterprise DAM platform.
 
 ---
 
