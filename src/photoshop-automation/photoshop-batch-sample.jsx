@@ -3,8 +3,9 @@
  * -----------------------------------------------------------------------------
  * Shortened, anonymized excerpt from a Photoshop ExtendScript (JSX) batch
  * processor. NOT the production script: folder paths, action names, and
- * category-specific colour profiles are placeholders. Developed AI-assisted
- * (see README).
+ * category-specific colour profiles are placeholders. Code written by AI tools;
+ * problem definition, design, review and deployment decisions by
+ * Changwook Gu (see README).
  *
  * The script applies category-specific corrections to a folder of TIFFs, then
  * exports two web sizes plus an archive master. Category is read from a

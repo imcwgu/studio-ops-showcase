@@ -3,7 +3,10 @@ shoe-crop-sample.py
 -------------------------------------------------------------------------------
 Shortened, anonymized excerpt of the footwear crop step. NOT runnable as
 published and NOT the production code: folder paths and category-specific
-tuning constants are placeholders. Developed AI-assisted (see README).
+tuning constants are placeholders.
+
+Code written by AI tools. Problem definition, design, review and
+deployment decisions by Changwook Gu (see README).
 
 This file shows boundary detection and crop computation in isolation, using
 classical OpenCV background subtraction.

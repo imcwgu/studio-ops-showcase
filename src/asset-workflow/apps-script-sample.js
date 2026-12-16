@@ -4,7 +4,10 @@
  * Shortened, anonymized excerpt from a Google Apps Script project that
  * orchestrates a studio production workflow. NOT runnable and NOT the
  * production code: endpoints, tokens, sheet IDs, product fields and tuning
- * constants are placeholders. Developed AI-assisted (see README).
+ * constants are placeholders.
+ *
+ * Code written by AI tools. Problem definition, design, review and
+ * deployment decisions by Changwook Gu (see README).
  *
  * The full production system has additional modules for:
  *   - Webhook handlers (HTTP triggers)

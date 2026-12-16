@@ -1,6 +1,6 @@
 # Case Studies
 
-Three problems the system was built to solve. Each one started as something visible from the studio floor — a daily friction or a recurring bug — and ended as an automation that runs without supervision. The code was developed AI-assisted (see the README).
+Three problems the system was built to solve. Each one started as something visible from the studio floor — a daily friction or a recurring bug — and ended as an automation that runs without supervision. The code was written by AI tools under my direction; problem definition, design, review and deployment decisions were mine (see the README).
 
 These are written as case studies rather than as feature descriptions. The point is to show what the problem looked like before there was a fix, what was tried, what did not work, and why the eventual solution was the one chosen.
 
@@ -14,7 +14,7 @@ The visible symptom was that catalog images for one SKU sometimes contained a di
 
 **What was tried first.** A simple solution: print sticky labels with QR codes, attach them to each item in the morning, scan with a Python script on a studio laptop, write the result to a text file the photographer could read. This worked. It also failed. The laptop took up bench space at the shooting station; photographers stopped using the scanner when the bench was crowded; the original problem soon returned.
 
-**What worked.** The same logic moved to a phone. An iOS app (Swift, built AI-assisted) reads barcodes via the Vision framework, looks up the SKU against the day's working sheet via an HTTP call, and writes the canonical product name directly into the tethered capture software (Capture One Pro) via an AppleScript bridge running on the studio Mac. The photographer scans, the next file lands with the correct name, no clipboard, no laptop on the bench.
+**What worked.** The same logic moved to a phone. An iOS app (Swift; code written by AI tools) reads barcodes via the Vision framework, looks up the SKU against the day's working sheet via an HTTP call, and writes the canonical product name directly into the tethered capture software (Capture One Pro) via an AppleScript bridge running on the studio Mac. The photographer scans, the next file lands with the correct name, no clipboard, no laptop on the bench.
 
 **Why the phone version was the one that stuck.** It removed a piece of equipment from the workflow rather than adding one. The phone is in the photographer's pocket already. The change was operationally smaller, even though it was technically larger.
 

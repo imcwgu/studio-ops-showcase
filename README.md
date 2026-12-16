@@ -23,11 +23,11 @@ No other figures in this repository are presented as measured results.
 
 ## How it was built
 
-I defined the problems and requirements, designed the workflows, and tested and deployed each change in the studio.
+**Division of work.** I did not write the code. I defined the problems, came up with the solutions, designed the workflows and system structure, and directed the implementation. The code itself was written by AI tools. I reviewed the output, tested it in the studio, and decided what went into production.
 
-- **Early tenure (Shopware period):** file renaming, moving and sorting were automated with macOS Automator. No AI tools were involved.
+- **Early tenure (Shopware period):** file renaming, moving and sorting were automated with macOS Automator workflows (a no-code tool). No AI tools were involved.
 - **After the move to a new e-commerce platform and ERP:** the company's platform decision was made by the e-commerce manager and leadership; I led the studio-side transition of photography operations and asset data (file naming, uploading, storage). The automation in this repository was developed in that period.
-- **AI-assisted development:** I did not write this code by hand. I directed ChatGPT, Claude and Gemini in parallel, cross-checked their output against each other, reviewed the results and asked for revisions before anything reached production. Some pieces were also set up following external documentation and tutorials.
+- **How the code was produced:** I gave implementation instructions to ChatGPT, Claude and Gemini in parallel, cross-checked their output against each other, and sent it back for revision until it met the requirements. Some setup steps followed external documentation and tutorials.
 - **Testing:** after an incident caused by deploying untested changes directly to production, changes went through a separate Apps Script test environment first, and the code moved under version control on GitHub.
 
 ---
@@ -69,14 +69,14 @@ If you have thirty: add `docs/workflow-overview.md` and `docs/architecture.md`.
 
 ---
 
-## Stack
+## Technologies in the system
 
 - **Workflow and integration:** Google Apps Script, Google Sheets, REST APIs and webhooks against the ERP and a cloud file store
 - **Studio-side automation:** macOS Automator, AppleScript, Photoshop JSX (ExtendScript)
 - **Image processing:** Python with OpenCV and Pillow
-- **Barcode scanning:** a small iOS app using Apple's Vision framework (AI-assisted; Swift is not a skill I claim independently)
+- **Barcode scanning:** a small iOS app using Apple's Vision framework
 
-The constraint behind these choices: no developer team, no infrastructure budget, and maintenance by one non-developer operator. `docs/architecture.md` covers the trade-offs.
+These are the technologies the system runs on, not a list of languages I write. The constraint behind these choices: no developer team, no infrastructure budget, and maintenance by one non-developer operator. `docs/architecture.md` covers the trade-offs.
 
 ---
 
