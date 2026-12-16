@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the technical shape of the studio automation system: the integration topology, why it was built on Google Apps Script rather than a more conventional server, and the principal trade-offs that shaped each component.
+This document describes the technical shape of the studio automation system. I designed the system; the code was written by AI tools under my direction (see the README). It covers the integration topology, why it was built on Google Apps Script rather than a more conventional server, and the principal trade-offs that shaped each component.
 
 ---
 
@@ -78,7 +78,7 @@ A small launchd job watches the cloud-store sync folder. When new files arrive, 
 
 The quality score matters because re-shoots are common. A photographer might re-shoot an item if lighting was wrong on the first take. Without scoring, a worse second take could silently overwrite a better first take. With scoring, the second take is flagged "lower quality than existing — review before replacing."
 
-### The barcode scanner (iOS, Swift — AI-assisted)
+### The barcode scanner (iOS, Swift)
 
 The simplest and most operationally important component. Apple's Vision framework reads the barcode; a small SwiftUI interface displays the matched product; a tap writes the canonical product name into the photographer's tethered capture software via an HTTP call to a script running on the studio Mac, which then drives Capture One via AppleScript.
 
@@ -105,4 +105,4 @@ A few things are deliberately absent:
 - **No CI/CD.** Apps Script is edited in a browser. Version control is via a manual export to GitHub. This is honestly the weakest part of the system; it is also a problem inherent to Apps Script.
 - **No formal automated test suite.** Changes were first deployed to a separate Apps Script test environment, set up after an incident in which untested changes went straight to production. Beyond that, validation was done through staged dry-runs, small-batch rollouts, visible error states surfaced in the working sheet, and reversible manual fallbacks at every external write. For a larger-scale environment, automated tests and CI would be necessary; the validation strategy described here is sized to the volume and reversibility characteristics of this specific operation.
 
-The architecture document closes here because the design philosophy is the actual point: every component was chosen because it could be maintained by a single non-developer operator after the original author left the role. That constraint, more than any technology choice, is what makes the system the shape it is.
+The architecture document closes here because the design philosophy is the actual point: every component was chosen because it could be maintained by a single non-developer operator after the person who designed it left the role. That constraint, more than any technology choice, is what makes the system the shape it is.
