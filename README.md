@@ -1,7 +1,8 @@
 # Studio Production Operations — Automation Case Study
 
 **Changwook Gu** · Creative Operations, Digital Asset Manager
-E-commerce fashion studio, Berlin · 01/2021 – 05/2026
+E-commerce fashion studio, Berlin · full-time 01/2021 – 05/2026
+Worked at the studio from 2020 (part-time before the full-time role); about six years in total.
 Studio photography production and the asset workflow behind it.
 
 This repository documents how a catalog photography studio automated its production chain (shoot list → capture → file naming → post-production → ERP upload), what changed measurably, and what was traded off. The automation was built to make the studio faster and more reliable; the photography and studio work stayed at the centre of the role.
@@ -25,7 +26,7 @@ No other figures in this repository are presented as measured results.
 
 **Division of work.** I did not write the code. I defined the problems, came up with the solutions, designed the workflows and system structure, and directed the implementation. The code itself was written by AI tools. I reviewed the output, tested it in the studio, and decided what went into production.
 
-- **Early tenure (Shopware period):** file renaming, moving and sorting were automated with macOS Automator workflows (a no-code tool). No AI tools were involved.
+- **Earlier years (Shopware period):** file renaming, moving and sorting were automated with macOS Automator workflows (a no-code tool). No AI tools were involved.
 - **After the move to a new e-commerce platform and ERP:** the company's platform decision was made by the e-commerce manager and leadership; I led the studio-side transition of photography operations and asset data (file naming, uploading, storage). The automation in this repository was developed in that period.
 - **How the code was produced:** I gave implementation instructions to ChatGPT, Claude and Gemini in parallel, cross-checked their output against each other, and sent it back for revision until it met the requirements. Some setup steps followed external documentation and tutorials.
 - **Testing:** after an incident caused by deploying untested changes directly to production, changes went through a separate Apps Script test environment first, and the code moved under version control on GitHub.
