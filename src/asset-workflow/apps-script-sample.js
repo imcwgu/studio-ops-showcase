@@ -1,15 +1,14 @@
 /**
  * apps-script-sample.js
  * -----------------------------------------------------------------------------
- * Illustrative excerpt from a Google Apps Script project that orchestrates a
- * studio production workflow. This is a sanitized public version: real
- * endpoints, tokens, sheet IDs, and product fields have been replaced with
- * placeholders. Logic and structure are preserved.
+ * Shortened, anonymized excerpt from a Google Apps Script project that
+ * orchestrates a studio production workflow. NOT runnable and NOT the
+ * production code: endpoints, tokens, sheet IDs, product fields and tuning
+ * constants are placeholders. Developed AI-assisted (see README).
  *
  * The full production system has additional modules for:
  *   - Webhook handlers (HTTP triggers)
  *   - Time-based pulls from the ERP
- *   - Slack notifications on exception rows
  *   - A dispatch layer that routes events to category-specific handlers
  *
  * This file shows three representative pieces:
@@ -32,7 +31,7 @@ const CONFIG = {
   WORKING_SHEET_TAB: 'shoot_list',
   STATUS_SHEET_TAB: 'status',
   CLOUD_STORE_ROOT: '/path/to/working/folder/',
-  DEDUP_SCORE_THRESHOLD: 0.05,  // tuned against ~100 manually-judged pairs
+  DEDUP_SCORE_THRESHOLD: 0.05,  // placeholder value
 };
 
 

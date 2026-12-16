@@ -1,21 +1,12 @@
 """
 shoe-crop-sample.py
 -------------------------------------------------------------------------------
-Illustrative excerpt from a Python image-processing service that standardizes
-catalog crops for footwear. This is a sanitized public version: production
-folder paths, model weights, and category-specific tuning constants have been
-replaced or generalized.
+Shortened, anonymized excerpt of the footwear crop step. NOT runnable as
+published and NOT the production code: folder paths and category-specific
+tuning constants are placeholders. Developed AI-assisted (see README).
 
-The full production pipeline:
-  1. Watches a sync folder for new TIFFs
-  2. Classifies the shoe orientation (left/right/pair, side/top/three-quarter)
-  3. Detects the shoe boundary using a category-specific segmentation model
-  4. Computes a target crop based on orientation and category rules
-  5. Writes the cropped output and a metadata sidecar
-
-This file shows the segmentation-and-crop logic in isolation, using the
-classical OpenCV route. The production version uses a small trained model
-for the boundary detection step; the rest of the pipeline is the same.
+This file shows boundary detection and crop computation in isolation, using
+classical OpenCV background subtraction.
 
 Stack: Python 3.11, OpenCV 4.x, NumPy, Pillow.
 -------------------------------------------------------------------------------
@@ -41,8 +32,7 @@ INPUT_DIR = Path("/path/to/working/folder/raw")
 OUTPUT_DIR = Path("/path/to/working/folder/cropped")
 
 # Category-specific crop padding (fraction of the shoe's bounding box).
-# These values were tuned by reviewing ~200 production crops and asking the
-# studio's senior retoucher which ones looked correctly composed.
+# Placeholder values, not the production constants.
 CATEGORY_PADDING = {
     "sneaker": {"top": 0.12, "bottom": 0.10, "left": 0.08, "right": 0.08},
     "boot":    {"top": 0.08, "bottom": 0.08, "left": 0.10, "right": 0.10},
@@ -50,7 +40,7 @@ CATEGORY_PADDING = {
     "default": {"top": 0.10, "bottom": 0.10, "left": 0.10, "right": 0.10},
 }
 
-# Output canvas. Catalog convention is square at 2000 px.
+# Output canvas (placeholder size).
 OUTPUT_SIZE = (2000, 2000)
 
 
@@ -84,10 +74,9 @@ class ShoeBoundary:
 # =====================================================================
 # Shoe boundary detection
 # =====================================================================
-# In production, this step uses a small trained segmentation model. The
-# classical approach below works for ~85% of catalog images (white seamless
-# background, single shoe). Items with shadow, multiple shoes, or coloured
-# backgrounds need the trained model.
+# The classical approach below assumes a white seamless background and a
+# single shoe. Shadows, multiple shoes, or coloured backgrounds are harder
+# cases that this excerpt does not handle.
 
 def detect_shoe_boundary_classical(bgr_image: np.ndarray) -> ShoeBoundary | None:
     """
