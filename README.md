@@ -1,8 +1,8 @@
 # Studio Production Operations — Automation Case Study
 
-**Changwook Gu** · Creative Operations, Digital Asset Manager
-E-commerce fashion studio, Berlin · full-time 01/2021 – 05/2026
-Worked at the studio from 2020 (part-time before the full-time role); about six years in total.
+**Changwook Gu** · Creative Operations, Digital Asset Manager<br>
+E-commerce fashion studio, Berlin · full-time 01/2021 – 05/2026<br>
+Worked at the studio from 2020 (part-time before the full-time role); about six years in total.<br>
 Studio photography production and the asset workflow behind it.
 
 This repository documents how a catalog photography studio automated its production chain (shoot list → capture → file naming → post-production → ERP upload), what changed measurably, and what was traded off. The automation was built to make the studio faster and more reliable; the photography and studio work stayed at the centre of the role.
